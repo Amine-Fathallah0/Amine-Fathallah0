@@ -465,6 +465,8 @@ def months(days, sample):
     keys.reverse()
     done = [k for k in keys if k != keys[-1]]
     best = max(done, key=lambda k: (per[k], k))
+    if per[keys[-1]] > per[best]:  # the month in progress already beats every finished one
+        best = keys[-1]
     top = max(per[k] for k in keys) or 1
     base, slot = 304, (W - 2 * PAD) / 12
     bars = []
@@ -482,7 +484,8 @@ def months(days, sample):
     month = f'{dt.date(best[0], best[1], 1):%B}'
     head = (f'<text x="{PAD}" y="80" class="serif" font-size="38" font-weight="600" fill="{C.TEXT}" letter-spacing="-.6">'
             f'Busiest month: <tspan class="italic" font-weight="500" fill="{C.ACCENT}">{month}</tspan>, '
-            f'with {fmt(per[best])}</text>') if per[best] else t(PAD, 80, 'Month by month', 38, 'serif', 600)
+            f'with {fmt(per[best])}{" so far" if best == keys[-1] else ""}</text>') \
+        if per[best] else t(PAD, 80, 'Month by month', 38, 'serif', 600)
     h = 394
     css = ('.bar{transform-box:fill-box;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}'
            '@keyframes grow{from{transform:scaleY(0)}}')
