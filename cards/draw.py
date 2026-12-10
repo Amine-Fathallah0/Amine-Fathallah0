@@ -65,7 +65,7 @@ def width(s, size, font='mono', weight=400):
 
 def wrap(s, max_w, size, font='mono', weight=400):
     lines = []
-    for word in s.split():
+    for word in filter(None, s.split(' ')):  # only plain spaces break: a non-breaking space (\u00a0) glues words
         if lines and width(f'{lines[-1]} {word}', size, font, weight) <= max_w:
             lines[-1] += ' ' + word
         else:
@@ -300,6 +300,38 @@ def wins():
     return svg(W, h, alt, ''.join(body))
 
 
+def setter():
+    top, pad = 108, 28
+    tw = tiles(2)[0][1]
+    inner = tw - 2 * pad
+    laid = []
+    for s in C.SETTER:
+        fig, cap = s['figure']
+        fw = width(fig, 56, 'serif', 500) - 1.2 * len(fig)
+        laid.append((s, fw, wrap(cap, inner - fw - 18, 15), wrap(s['text'], inner, 19, 'serif')))
+    th = 214 + (max(len(lines) for *_, lines in laid) - 1) * 28 + 38  # tall enough for the longest paragraph
+    h = top + th + 46
+    body = [frame(W, h), fade(t(PAD, 76, 'Problem setter', 38, 'serif', 600, extra=letter_spacing(-.6))),
+            fade(t(W - PAD, 74, C.SETTER_NOTE, 21, 'italic', 400, C.MUTED, 'end'), .1)]
+    for i, ((x, tw), (s, fw, caps, lines)) in enumerate(zip(tiles(2), laid)):
+        x0, fig = x + pad, s['figure'][0]
+        pw = width(s['tag'], 14, weight=600) + 26
+        body.append(fade(
+            f'<rect x="{x:.1f}" y="{top}" width="{tw:.1f}" height="{th}" rx="12" fill="{C.PANEL}" stroke="{C.LINE}"/>'
+            f'<rect x="{x0:.1f}" y="{top + 26}" width="{pw:.1f}" height="28" rx="14" fill="{C.ACCENT}"/>'
+            + t(x0 + 13, top + 45, s['tag'], 14, weight=600, fill=C.ON_ACCENT)
+            + t(x0 + pw + 12, top + 45, s['org'], fit(s['org'], inner - pw - 12, 15), fill=C.DIM)
+            + t(x0, top + 100, s['event'], 32, 'serif', 600, extra=letter_spacing(-.5))
+            + t(x0, top + 168, fig, 56, 'serif', 500, C.ACCENT, extra=letter_spacing(-1.2))
+            + ''.join(t(x0 + fw + 18, top + 166 - (len(caps) - 1) * 20 + j * 20, c, 15, fill=C.MUTED)
+                      for j, c in enumerate(caps))
+            + ''.join(t(x0, top + 214 + j * 28, line, 19, 'serif', 400, C.SOFT) for j, line in enumerate(lines)),
+            .15 + i * .1))
+    alt = 'Problem setter: ' + ' '.join(
+        f"{s['event']} ({s['tag']}, {s['org']}): {s['figure'][0]} {s['figure'][1]}. {s['text']}" for s in C.SETTER)
+    return svg(W, h, alt, ''.join(body))
+
+
 def stack():
     y, rows, x0 = 112, [], PAD + 190
     for i, (group, items) in enumerate(C.STACK):
@@ -465,6 +497,8 @@ def months(days, sample):
     keys.reverse()
     done = [k for k in keys if k != keys[-1]]
     best = max(done, key=lambda k: (per[k], k))
+    if per[keys[-1]] > per[best]:  # the month in progress already beats every finished one
+        best = keys[-1]
     top = max(per[k] for k in keys) or 1
     base, slot = 304, (W - 2 * PAD) / 12
     bars = []
@@ -482,7 +516,8 @@ def months(days, sample):
     month = f'{dt.date(best[0], best[1], 1):%B}'
     head = (f'<text x="{PAD}" y="80" class="serif" font-size="38" font-weight="600" fill="{C.TEXT}" letter-spacing="-.6">'
             f'Busiest month: <tspan class="italic" font-weight="500" fill="{C.ACCENT}">{month}</tspan>, '
-            f'with {fmt(per[best])}</text>') if per[best] else t(PAD, 80, 'Month by month', 38, 'serif', 600)
+            f'with {fmt(per[best])}{" so far" if best == keys[-1] else ""}</text>') \
+        if per[best] else t(PAD, 80, 'Month by month', 38, 'serif', 600)
     h = 394
     css = ('.bar{transform-box:fill-box;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}'
            '@keyframes grow{from{transform:scaleY(0)}}')
@@ -511,7 +546,8 @@ def main():
     args = ap.parse_args()
     out = ROOT / ('preview' if args.sample else 'img')
     out.mkdir(exist_ok=True)
-    cards = {'hero': hero(), **buttons(), 'terminal': terminal(), **projects(), 'wins': wins(), 'stack': stack()}
+    cards = {'hero': hero(), **buttons(), 'terminal': terminal(), **projects(), 'wins': wins(), 'setter': setter(),
+             'stack': stack()}
     problem = None
     try:
         days = calendar_sample(dt.date.today()) if args.sample else calendar_live(C.LOGIN)

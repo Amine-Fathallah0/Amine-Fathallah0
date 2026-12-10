@@ -96,6 +96,21 @@ WINS = [
     ('22', 'nd', 'GODS 4.0 · IEEE × Zindi', 'internationally · 1st among first-year teams'),
 ]
 
+# ---- problem setter: competitions designed rather than entered, two tiles side by side -----------------------
+SETTER_NOTE = 'designing the trap instead of solving it'
+SETTER = [
+    dict(event='GODS 5.0', tag='international', org='IEEE ENSI Student Branch · 2026',
+         figure=('E·S·G', 'multi-label text classification'),
+         text='Environmental, Social and Governance signals in real corporate language from reports, '
+              'statements and the news: messy, overlapping and ambiguous on purpose, so preprocessing, '
+              'feature engineering and threshold tuning decide the ranking. Industry input from PwC\u00a0Tunisia.'),
+    dict(event='Orbyx ML Challenge 2.0', tag='I won edition 1', org='Orbyx ENSI Club',
+         figure=('164k', 'real CVE records from the U.S. National Vulnerability Database'),
+         text='Predict four CVSS v3 metrics and a 16-class CWE weakness family from free text and messy '
+              'metadata. The test set is later in time, with unseen vendors and analyst-only labels, so '
+              'honest validation beats tuning. Best benchmark 0.763 mean macro-F1, vs 0.714 for TF-IDF.'),
+]
+
 # ---- stack: one row per group; items in PRIMARY are highlighted ------------------------------------------
 STACK = [
     ('AI / ML', ['PyTorch', 'HuggingFace Transformers', 'RAG pipelines', 'LangChain (LCEL)', 'CrewAI', 'YOLOv8',
