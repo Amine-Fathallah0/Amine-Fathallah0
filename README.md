@@ -19,6 +19,8 @@
 
 <img src="img/wins.svg" width="100%" alt="Wins: 1st place, Orbyx ML Challenge (Nov 2025); 1st place, Data Leaders Competition, IEEE ENSI/ENSIT (Jan 2025); 22nd internationally and 1st among first-year teams, GODS 4.0 (IEEE, Zindi).">
 
+<img src="img/setter.svg" width="100%" alt="Problem setter for two hackathons. GODS 5.0, international, with the IEEE ENSI Student Branch (2026): multi-label ESG text classification on real corporate language from reports, statements and the news, messy and ambiguous on purpose, with industry input from PwC Tunisia. Orbyx ML Challenge 2.0, Orbyx ENSI Club, after winning edition 1: about 164,000 real CVE records from the U.S. National Vulnerability Database; models predict four CVSS v3 metrics and a 16-class CWE weakness family, scored by mean macro-F1, on a later, analyst-labelled test set with unseen vendors. Best benchmark 0.763 against 0.714 for a TF-IDF baseline.">
+
 <img src="img/stack.svg" width="100%" alt="Stack. AI/ML: PyTorch, HuggingFace Transformers, RAG pipelines, LangChain (LCEL), CrewAI, YOLOv8, prompt engineering and evaluation, Gemini, Groq/Llama, Qdrant, pgvector. Languages: Python (primary), C, C++, Java, JavaScript/TypeScript. Web and services: FastAPI, Flask, Django (REST Framework, Channels), Spring Boot, React, Next.js. Data and infra: PostgreSQL, MongoDB, Redis, Docker, Git, Linux, GCP (BigQuery).">
 
 <img src="img/stats.svg" width="100%" alt="My GitHub numbers: contributions in the last 12 months, longest streak, busiest day">
