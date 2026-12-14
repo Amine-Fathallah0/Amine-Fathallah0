@@ -1,11 +1,11 @@
-<a href="https://www.linkedin.com/in/amine-fathallah0/"><img src="img/hero.svg" width="100%" alt="Hi, I'm Amine. Computer science engineering student at ENSI, Tunisia. I build AI systems that have to work outside a notebook. Open to a PFE internship."></a>
+<a href="https://www.linkedin.com/in/amine-fathallah0/"><img src="img/hero.svg" width="100%" alt="Hi, I'm Amine. Computer science engineering student at ENSI, Tunisia. I build AI systems that have to work outside a notebook. Looking for a master thesis or end-of-study internship."></a>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/amine-fathallah0/"><img src="img/btn-linkedin.svg" height="42" alt="LinkedIn"></a>
   <a href="mailto:fathallah.amine@outlook.com"><img src="img/btn-email.svg" height="42" alt="Email: fathallah.amine@outlook.com"></a>
 </p>
 
-<img src="img/terminal.svg" width="100%" alt="whoami: Amine Fathallah, computer science engineering student at ENSI, Tunisia. Now: on exchange at Hochschule Offenburg, Germany (Oct 2026 to Feb 2027); looking for an end-of-study internship (PFE) in AI, machine learning or data science; exploring agent orchestration and evaluation, and medical image segmentation. Ask me about RAG pipelines, YOLOv8, CrewAI, and running ML workshops for beginners.">
+<img src="img/terminal.svg" width="100%" alt="whoami: Amine Fathallah, computer science engineering student at ENSI, Tunisia. Now: on exchange at Hochschule Offenburg, Germany (Oct 2026 to Feb 2027); looking for a master thesis or end-of-study internship in AI, machine learning or data science; exploring agent orchestration and evaluation, and medical image segmentation. Ask me about RAG pipelines, YOLOv8, CrewAI, and running ML workshops for beginners.">
 
 <a href="https://github.com/Amine-Fathallah0/data-explorer-assistant"><img src="img/project-rag.svg" width="100%" alt="RAG agent for a BigQuery warehouse, Sofrecom Tunisie (Orange Group), 2026: 0 hallucinations on 20 test questions. Lets non-technical teams query a 70+ dataset BigQuery warehouse in plain language. Built with LangChain LCEL, Google Gemini, Qdrant Cloud and BigQuery."></a>
 <p>

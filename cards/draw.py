@@ -166,15 +166,23 @@ def hero():
                          f'stroke="{C.ACCENT if on else C.LINE}"/>' + t(x + 16, 274.5, label, 15, fill=C.TEXT),
                          .4 + i * .08))
         x += cw + 12
-    sw = width(C.STICKER, 16, weight=700) + 36
-    sx = W - 44 - sw
-    body.append(f'<g class="stamp"><g transform="rotate(-3 {sx + sw / 2:.0f} 66)">'
-                f'<rect x="{sx:.1f}" y="44" width="{sw:.1f}" height="44" rx="8" fill="{C.ACCENT}"/>'
-                + t(sx + sw / 2, 72, C.STICKER, 16, weight=700, fill=C.ON_ACCENT, anchor='middle') + '</g></g>')
+    # the sticker: one line per entry in STICKER, shrunk if it would run into the name
+    name_end = x0 + width("Hi, I'm ", 74, 'serif', 600) + width(C.NAME, 74, 'italic', 500)
+    size, room = 16, W - 44 - (name_end + 28)
+    sw = max(width(s, size, weight=700) for s in C.STICKER) + 36
+    if sw > room:
+        size, sw = round(size * (room - 36) / (sw - 36), 1), room
+    lh, sh = size * 1.4, len(C.STICKER) * size * 1.4 + 22
+    sx, sy = W - 44 - sw, 40
+    first = sy + (sh - (len(C.STICKER) - 1) * lh) / 2 + size * .36  # centres the block of lines in the sticker
+    body.append(f'<g class="stamp"><g transform="rotate(-3 {sx + sw / 2:.0f} {sy + sh / 2:.0f})">'
+                f'<rect x="{sx:.1f}" y="{sy}" width="{sw:.1f}" height="{sh:.1f}" rx="8" fill="{C.ACCENT}"/>'
+                + ''.join(t(sx + sw / 2, first + i * lh, s, size, weight=700, fill=C.ON_ACCENT, anchor='middle')
+                          for i, s in enumerate(C.STICKER)) + '</g></g>')
     css = ('.stamp{transform-box:fill-box;transform-origin:center;'
            'animation:stamp .6s cubic-bezier(.34,1.56,.64,1) .8s both}'
            '@keyframes stamp{from{opacity:0;transform:rotate(-12deg) scale(.6)}}')
-    alt = f"Hi, I'm {C.NAME}. {' '.join(C.TAGLINE)} {C.STICKER.capitalize()}."
+    alt = f"Hi, I'm {C.NAME}. {' '.join(C.TAGLINE)} {' '.join(C.STICKER).capitalize()}."
     return svg(W, h, alt, ''.join(body), css)
 
 

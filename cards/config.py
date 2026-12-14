@@ -26,7 +26,7 @@ NAME = 'Amine'
 TAGLINE = ['Computer science engineering student at ENSI, Tunisia.',
            'I build AI systems that have to work outside a notebook.']
 CHIPS = [('AI / ML engineering', True), ('RAG & multi-agent systems', False), ('computer vision', False)]
-STICKER = 'open to a PFE internship'
+STICKER = ['looking for a master thesis', 'or end-of-study internship']  # one entry per line
 
 # ---- links: each becomes its own button image, because links inside an SVG don't work on GitHub ---------
 LINKS = [
@@ -43,7 +43,7 @@ TERMINAL = [
     ('', 'amine fathallah  ·  CS engineering student  ·  ENSI, Tunisia'),
     ('$', 'cat now.txt'),
     ('->', 'on exchange at Hochschule Offenburg, Germany (Oct 2026 – Feb 2027)'),
-    ('->', 'looking for an end-of-study internship (PFE) in AI / ML / Data Science'),
+    ('->', 'looking for a master thesis or end-of-study internship in AI / ML / Data Science'),
     ('->', 'exploring agent orchestration and evaluation, and medical image segmentation'),
     ('$', 'cat ask-me-about.txt'),
     ('->', 'RAG pipelines  ·  YOLOv8  ·  CrewAI  ·  running ML workshops for beginners'),
